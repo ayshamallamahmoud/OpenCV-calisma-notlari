@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 
-YOL = "resim/scara.jpg"
+YOL = "resim/image.jpg"
 gorsel = cv2.imread(YOL)
 
 # 1) Görüntü yükle
