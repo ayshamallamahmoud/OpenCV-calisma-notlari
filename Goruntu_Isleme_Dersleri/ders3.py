@@ -71,7 +71,7 @@ for metin, konum in [("1. ROI secimi", (10, h - 12)),
     cv2.putText(panel, metin, konum, cv2.FONT_HERSHEY_SIMPLEX,
                 0.55, (255, 255, 255), 2)
 
-cv2.imshow("2. Ders - ROI, Dondurme, Zoom", panel)
+cv2.imshow("3. Ders - ROI, Dondurme, Zoom", panel)
 print("\n[i] Kapatmak için herhangi bir tuşa basın.")
 cv2.waitKey(0)
 cv2.destroyAllWindows()

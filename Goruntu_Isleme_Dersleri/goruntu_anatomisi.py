@@ -75,8 +75,12 @@ for metin, konum in etiketler:
 # ----------------------------------------------------------
 # 5) Ekrana bas
 # ----------------------------------------------------------
+pencere_adi = "Goruntunun Anatomisi"
+cv2.namedWindow(pencere_adi, cv2.WINDOW_NORMAL)   # Pencereyi sürükleyip küçültmeye izin verir
+cv2.resizeWindow(pencere_adi, 1000, 700)          # Başlangıç boyutunu ayarlar (genişlik, yükseklik)
+
 print("\n[i] Pencereyi kapatmak için herhangi bir tuşa basın.")
-cv2.imshow("1. Ders - Goruntunun Anatomisi", panel)
+cv2.imshow("Goruntunun Anatomisi", panel)
 cv2.waitKey(0)
 cv2.destroyAllWindows()
 

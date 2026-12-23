@@ -4,7 +4,7 @@ import time
 import cv2
 import numpy as np
 
-PENCERE = "8. Ders - KVKK Maskeleme"
+PENCERE = "18. Ders - KVKK Maskeleme"
 YONTEMLER = ["blur", "mozaik", "kapat"]
 MODEL_ADI = "haarcascade_frontalface_default.xml"
 

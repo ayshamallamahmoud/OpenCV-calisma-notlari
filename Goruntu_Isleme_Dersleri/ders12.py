@@ -1,7 +1,7 @@
 import cv2
 import numpy as np
 
-PENCERE = "5. Ders - Adaptif Esikleme"
+PENCERE = "12. Ders - Adaptif Esikleme"
 YEDEK_VIDEO = "veri/video/ornek.mp4"
 
 

@@ -1,10 +1,17 @@
+import os
+
 import cv2
 import numpy as np
 
-from d03_01_histogram_analizi import histogram_ciz, histogram_yorumla
+from ders6 import histogram_ciz, histogram_yorumla
 
-PENCERE = "3. Ders - Canli Histogram"
-YEDEK_VIDEO = "veri/video/ornek.mp4"
+PENCERE = "8. Ders - Canli Histogram"
+YEDEK_VIDEOLAR = [
+    "veri/video/ornek.mp4",
+    "video/video1.mp4",
+    "video/video2.mp4",
+    "video/video3.mp4",
+]
 
 
 def calistir(kaynak=0):
@@ -13,8 +20,14 @@ def calistir(kaynak=0):
 
     if not kap.isOpened():
         print("[!] Kaynak açılamadı, yedek video deneniyor...")
-        kap = cv2.VideoCapture(YEDEK_VIDEO)
         kamera_mi = False
+        for yedek in YEDEK_VIDEOLAR:
+            if not os.path.exists(yedek):
+                continue
+            kap = cv2.VideoCapture(yedek)
+            if kap.isOpened():
+                print("[i] Yedek video: {}".format(yedek))
+                break
         if not kap.isOpened():
             print("[!] Görüntü kaynağı yok.")
             return

@@ -1,100 +1,198 @@
 import cv2
 import numpy as np
 
-
-def sorunlu_maske():
-    rng = np.random.default_rng(7)
-
-    m = np.zeros((300, 380), dtype=np.uint8)
-
-    cv2.rectangle(m, (70, 70), (300, 230), 255, -1)
-
-    for (x, y, r) in [(120, 120, 5), (220, 160, 6), (260, 105, 4),
-                      (150, 195, 3), (250, 200, 5)]:
-        cv2.circle(m, (x, y), r, 0, -1)
-
-    adet = 0
-    while adet < 60:
-        x, y = int(rng.integers(5, 375)), int(rng.integers(5, 295))
-        if 55 < x < 315 and 55 < y < 245:
-            continue
-        cv2.circle(m, (x, y), int(rng.integers(1, 3)), 255, -1)
-        adet += 1
-
-    cv2.line(m, (185, 70), (185, 230), 0, 3)
-    return m
+PENCERE = "14. Ders - Renk Maskesi + Morfoloji"
+AYAR = "Ayarlar"
+YEDEK_VIDEO = "veri/video/ornek.mp4"
 
 
-def etiketle(gri, metin, alt="", alt2=""):
-    g = cv2.cvtColor(gri, cv2.COLOR_GRAY2BGR)
-    cv2.putText(g, metin, (8, 22), cv2.FONT_HERSHEY_SIMPLEX,
-                0.52, (0, 255, 255), 2)
-    serit = np.full((40, g.shape[1], 3), 45, dtype=np.uint8)
-    if alt:
-        cv2.putText(serit, alt, (8, 16), cv2.FONT_HERSHEY_SIMPLEX,
-                    0.45, (150, 255, 150), 1)
-    if alt2:
-        cv2.putText(serit, alt2, (8, 33), cv2.FONT_HERSHEY_SIMPLEX,
-                    0.42, (210, 210, 210), 1)
-    return np.vstack([g, serit])
+def bos(x):
+    pass
 
 
-def nesne_say(maske):
+def kaydirici_penceresi(ad=AYAR):
+    cv2.namedWindow(ad, cv2.WINDOW_NORMAL)
+    cv2.resizeWindow(ad, 420, 300)
+    for etiket, baslangic, azami in [
+        ("H alt", 35, 179), ("H ust", 85, 179),
+        ("S alt", 70, 255), ("S ust", 255, 255),
+        ("V alt", 60, 255), ("V ust", 255, 255),
+        ("Cekirdek", 5, 21),
+    ]:
+        cv2.createTrackbar(etiket, ad, baslangic, azami, bos)
+    return ad
+
+
+def kaydirici_oku(ad):
+    g = lambda e: cv2.getTrackbarPos(e, ad)
+    alt = np.array([g("H alt"), g("S alt"), g("V alt")])
+    ust = np.array([g("H ust"), g("S ust"), g("V ust")])
+    k = max(1, g("Cekirdek"))
+    if k % 2 == 0:
+        k += 1
+    return alt, ust, k
+
+
+def kaydirici_yaz(ad, alt, ust):
+    for etiket, deger in zip(["H alt", "S alt", "V alt"], alt):
+        cv2.setTrackbarPos(etiket, ad, int(deger))
+    for etiket, deger in zip(["H ust", "S ust", "V ust"], ust):
+        cv2.setTrackbarPos(etiket, ad, int(deger))
+
+
+def renk_maskesi(hsv, alt, ust):
+    if alt[0] <= ust[0]:
+        return cv2.inRange(hsv, alt, ust)
+    ust_uc = cv2.inRange(hsv, np.array([alt[0], alt[1], alt[2]]),
+                         np.array([179, ust[1], ust[2]]))
+    alt_uc = cv2.inRange(hsv, np.array([0, alt[1], alt[2]]),
+                         np.array([ust[0], ust[1], ust[2]]))
+    return cv2.bitwise_or(ust_uc, alt_uc)
+
+
+def renk_ogren(hsv, merkez_kutu=30):
+    h, w = hsv.shape[:2]
+    cy, cx = h // 2, w // 2
+    parca = hsv[cy - merkez_kutu:cy + merkez_kutu,
+                cx - merkez_kutu:cx + merkez_kutu].reshape(-1, 3).astype(np.float64)
+
+    aci = np.deg2rad(parca[:, 0] * 2.0)
+    ort_aci = np.arctan2(np.sin(aci).mean(), np.cos(aci).mean())
+    ort_h = (np.rad2deg(ort_aci) / 2.0) % 180
+
+    ort_s = parca[:, 1].mean()
+    ort_v = parca[:, 2].mean()
+
+    h_alt = int(round(ort_h - 12)) % 180
+    h_ust = int(round(ort_h + 12)) % 180
+    s_alt = int(np.clip(max(60, ort_s - 70), 0, 255))
+    v_alt = int(np.clip(max(50, ort_v - 80), 0, 255))
+
+    alt = np.array([h_alt, s_alt, v_alt])
+    ust = np.array([h_ust, 255, 255])
+
+    if ort_s < 60 or ort_v < 50:
+        print("  [!] Cisim çok soluk ya da karanlık: renk tonu (H) güvenilmez olabilir.")
+    return alt, ust
+
+
+def parca_delik_say(maske):
     _, hiyerarsi = cv2.findContours(maske, cv2.RETR_CCOMP,
                                     cv2.CHAIN_APPROX_SIMPLE)
     if hiyerarsi is None:
         return 0, 0
     ebeveyn = hiyerarsi[0][:, 3]
-    parca = int((ebeveyn == -1).sum())
-    delik = int((ebeveyn != -1).sum())
-    return parca, delik
+    return int((ebeveyn == -1).sum()), int((ebeveyn != -1).sum())
 
 
-def ozet(maske):
-    p, d = nesne_say(maske)
-    return f"{p} parca, {d} delik"
+def etiketle(g, metin, alt_metin=""):
+    r = cv2.cvtColor(g, cv2.COLOR_GRAY2BGR) if len(g.shape) == 2 else g.copy()
+    cv2.putText(r, metin, (8, 22), cv2.FONT_HERSHEY_SIMPLEX,
+                0.52, (0, 255, 255), 2)
+    if alt_metin:
+        cv2.putText(r, alt_metin, (8, r.shape[0] - 10),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.45, (160, 255, 160), 1)
+    return r
+
+
+def calistir(kaynak=0):
+    kap = cv2.VideoCapture(kaynak)
+    kamera_mi = isinstance(kaynak, int)
+
+    if not kap.isOpened():
+        print("[!] Kaynak açılamadı, yedek video deneniyor...")
+        kap = cv2.VideoCapture(YEDEK_VIDEO)
+        kamera_mi = False
+        if not kap.isOpened():
+            print("[!] Görüntü kaynağı yok.")
+            return
+
+    ayar = kaydirici_penceresi()
+    morfoloji_acik = True
+
+    print("""
+    ------------------------------------------------------
+     KONTROLLER
+       p : ekran ortasindaki cismin rengini OGREN
+       m : morfolojiyi ac / kapa   (farki gorun!)
+       q : cikis
+     Kaydiricilarla H/S/V araligini ince ayar yapabilirsiniz.
+     H alt > H ust ise (kirmizi icin) iki aralik birlestirilir.
+    ------------------------------------------------------
+    """)
+
+    while True:
+        ok, kare = kap.read()
+        if not ok:
+            if kamera_mi:
+                print("[!] Kameradan kare alınamadı, çıkılıyor.")
+                break
+            kap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            ok, kare = kap.read()
+            if not ok:
+                print("[!] Video okunamıyor, çıkılıyor.")
+                break
+
+        kare = cv2.resize(kare, (420, 320))
+        if kamera_mi:
+            kare = cv2.flip(kare, 1)
+
+        hsv = cv2.cvtColor(kare, cv2.COLOR_BGR2HSV)
+        alt, ust, k = kaydirici_oku(ayar)
+
+        ham = renk_maskesi(hsv, alt, ust)
+
+        if morfoloji_acik:
+            cekirdek = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
+            temiz = cv2.morphologyEx(ham, cv2.MORPH_OPEN, cekirdek)
+            temiz = cv2.morphologyEx(temiz, cv2.MORPH_CLOSE, cekirdek)
+        else:
+            temiz = ham.copy()
+
+        ham_p, ham_d = parca_delik_say(ham)
+        temiz_p, temiz_d = parca_delik_say(temiz)
+
+        sonuc = cv2.bitwise_and(kare, kare, mask=temiz)
+
+        h, w = kare.shape[:2]
+        gosterim = kare.copy()
+        cv2.rectangle(gosterim, (w // 2 - 30, h // 2 - 30),
+                      (w // 2 + 30, h // 2 + 30), (255, 255, 255), 2)
+        cv2.putText(gosterim, "p ile rengi ogren", (w // 2 - 78, h // 2 + 52),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 1)
+
+        ust_sira = np.hstack([
+            etiketle(gosterim, "1. KAMERA", f"HSV {alt.tolist()} - {ust.tolist()}"),
+            etiketle(ham, "2. HAM MASKE (inRange)", f"{ham_p} parca, {ham_d} delik"),
+        ])
+        alt_sira = np.hstack([
+            etiketle(temiz, f"3. MORFOLOJI ({'ACIK' if morfoloji_acik else 'KAPALI'}) k={k}",
+                     f"{temiz_p} parca, {temiz_d} delik"),
+            etiketle(sonuc, "4. SONUC", "maske orijinale uygulandi"),
+        ])
+
+        cv2.imshow(PENCERE, np.vstack([ust_sira, alt_sira]))
+
+        tus = cv2.waitKey(1) & 0xFF
+        if tus == ord("q"):
+            break
+        elif tus == ord("p"):
+            yeni_alt, yeni_ust = renk_ogren(hsv)
+            kaydirici_yaz(ayar, yeni_alt, yeni_ust)
+            sarmal = "  (kirmizi: iki aralik)" if yeni_alt[0] > yeni_ust[0] else ""
+            print(f"  [✓] Renk öğrenildi -> alt={yeni_alt.tolist()}  "
+                  f"ust={yeni_ust.tolist()}{sarmal}")
+        elif tus == ord("m"):
+            morfoloji_acik = not morfoloji_acik
+            print(f"  Morfoloji: {'AÇIK' if morfoloji_acik else 'KAPALI'}")
+
+        if (cv2.getWindowProperty(PENCERE, cv2.WND_PROP_VISIBLE) < 1 or
+                cv2.getWindowProperty(ayar, cv2.WND_PROP_VISIBLE) < 1):
+            break
+
+    kap.release()
+    cv2.destroyAllWindows()
 
 
 if __name__ == "__main__":
-    maske = sorunlu_maske()
-
-    k_kucuk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
-    k_buyuk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))
-
-    asinma = cv2.erode(maske, k_kucuk, iterations=1)
-    genisleme = cv2.dilate(maske, k_kucuk, iterations=1)
-
-    acma = cv2.morphologyEx(maske, cv2.MORPH_OPEN, k_kucuk)
-    kapama = cv2.morphologyEx(maske, cv2.MORPH_CLOSE, k_buyuk)
-
-    recete = cv2.morphologyEx(maske, cv2.MORPH_OPEN, k_kucuk)
-    recete = cv2.morphologyEx(recete, cv2.MORPH_CLOSE, k_buyuk)
-
-    print("=" * 64)
-    print(" MORFOLOJİK İŞLEMLER - PARÇA ve DELİK SAYISI")
-    print("=" * 64)
-    print("  (İdeal sonuç: 1 parça, 0 delik.)\n")
-    for ad, m in [("Orijinal maske", maske), ("Asinma 5x5", asinma),
-                  ("Genisleme 5x5", genisleme), ("Acma 5x5", acma),
-                  ("Kapama 13x13", kapama), ("RECETE (acma+kapama)", recete)]:
-        p, d = nesne_say(m)
-        print(f"  {ad:24} -> {p:>3} parca  {d:>2} delik   "
-              f"beyaz oran: %{100 * m.mean() / 255:5.1f}")
-
-    ust = np.hstack([
-        etiketle(maske, "1. HAM MASKE", ozet(maske), "lekeler + delikler + catlak"),
-        etiketle(asinma, "2. ASINMA 5x5", ozet(asinma), "lekeler gitti, delikler buyudu"),
-        etiketle(genisleme, "3. GENISLEME 5x5", ozet(genisleme), "delikler kuculdu, lekeler buyudu"),
-    ])
-    alt_sira = np.hstack([
-        etiketle(acma, "4. ACMA 5x5", ozet(acma), "disarisi temiz, catlak duruyor"),
-        etiketle(kapama, "5. KAPAMA 13x13", ozet(kapama), "icerisi dolu, lekeler duruyor"),
-        etiketle(recete, "6. ACMA + KAPAMA", ozet(recete), "HEDEF"),
-    ])
-
-    print("\n[i] Açma tek başına çatlağı, kapama tek başına lekeleri çözemez.")
-    print("[i] 6. panel, 5. haftada kullanacağımız standart reçetedir.")
-    print("[i] Kapatmak için herhangi bir tuşa basın.")
-    cv2.imshow("6. Ders - Morfolojik Islemler", np.vstack([ust, alt_sira]))
-    cv2.waitKey(0)
-    cv2.destroyAllWindows()
+    calistir(0)

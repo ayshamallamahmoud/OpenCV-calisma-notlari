@@ -23,7 +23,7 @@ def filigran_uret(genislik, yukseklik):
     cv2.putText(kat, "IYC Tech Workshop  |  Bilgisayarli Goru",
                 (12, yukseklik - 16), cv2.FONT_HERSHEY_SIMPLEX,
                 0.6, (255, 220, 120), 2)
-    cv2.putText(kat, "Ali Cetinkaya", (genislik - 230, 34),
+    cv2.putText(kat, "ayse", (genislik - 230, 34),
                 cv2.FONT_HERSHEY_SIMPLEX, 0.7, (120, 220, 255), 2)
     cv2.line(kat, (genislik - 232, 44), (genislik - 40, 44),
              (120, 220, 255), 2)

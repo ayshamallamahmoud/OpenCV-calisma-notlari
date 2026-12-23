@@ -1,0 +1,533 @@
+[
+  {
+    "kare": 10,
+    "komut": "SOLA DON",
+    "sapma": -310,
+    "hiz_kmh": 70.4,
+    "mesafe_m": 289.2,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 20,
+    "komut": "SOLA DON",
+    "sapma": -295,
+    "hiz_kmh": 30.9,
+    "mesafe_m": 120.9,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 30,
+    "komut": "SOLA DON",
+    "sapma": -271,
+    "hiz_kmh": 32.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 40,
+    "komut": "SOLA DON",
+    "sapma": -239,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 50,
+    "komut": "SOLA DON",
+    "sapma": -207,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 60,
+    "komut": "SOLA DON",
+    "sapma": -175,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 70,
+    "komut": "SOLA DON",
+    "sapma": -143,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 80,
+    "komut": "SOLA DON",
+    "sapma": -111,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 90,
+    "komut": "SOLA DON",
+    "sapma": -79,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 100,
+    "komut": "ILERI GIT",
+    "sapma": -47,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 110,
+    "komut": "ILERI GIT",
+    "sapma": -15,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 120,
+    "komut": "ILERI GIT",
+    "sapma": 17,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": true
+  },
+  {
+    "kare": 130,
+    "komut": "ILERI GIT",
+    "sapma": 49,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": true
+  },
+  {
+    "kare": 140,
+    "komut": "SAGA DON",
+    "sapma": 80,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": true
+  },
+  {
+    "kare": 150,
+    "komut": "SAGA DON",
+    "sapma": 111,
+    "hiz_kmh": 42.3,
+    "mesafe_m": 91.1,
+    "hedef_id": 0,
+    "alarm": true
+  },
+  {
+    "kare": 160,
+    "komut": "SAGA DON",
+    "sapma": 146,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": true
+  },
+  {
+    "kare": 170,
+    "komut": "SAGA DON",
+    "sapma": 179,
+    "hiz_kmh": 45.3,
+    "mesafe_m": 88.7,
+    "hedef_id": 0,
+    "alarm": true
+  },
+  {
+    "kare": 180,
+    "komut": "SAGA DON",
+    "sapma": 209,
+    "hiz_kmh": 42.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": true
+  },
+  {
+    "kare": 190,
+    "komut": "SAGA DON",
+    "sapma": 241,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": true
+  },
+  {
+    "kare": 200,
+    "komut": "SAGA DON",
+    "sapma": 273,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 0,
+    "alarm": true
+  },
+  {
+    "kare": 210,
+    "komut": "SAGA DON",
+    "sapma": 294,
+    "hiz_kmh": 31.4,
+    "mesafe_m": 123.2,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 220,
+    "komut": "SAGA DON",
+    "sapma": 310,
+    "hiz_kmh": 77.1,
+    "mesafe_m": 302.3,
+    "hedef_id": 0,
+    "alarm": false
+  },
+  {
+    "kare": 230,
+    "komut": "HEDEF YOK - TARAMA",
+    "sapma": 0,
+    "hiz_kmh": 0.0,
+    "mesafe_m": null,
+    "hedef_id": null,
+    "alarm": false
+  },
+  {
+    "kare": 240,
+    "komut": "HEDEF YOK - TARAMA",
+    "sapma": 0,
+    "hiz_kmh": 0.0,
+    "mesafe_m": null,
+    "hedef_id": null,
+    "alarm": false
+  },
+  {
+    "kare": 250,
+    "komut": "HEDEF YOK - TARAMA",
+    "sapma": 0,
+    "hiz_kmh": 0.0,
+    "mesafe_m": null,
+    "hedef_id": null,
+    "alarm": false
+  },
+  {
+    "kare": 260,
+    "komut": "SOLA DON",
+    "sapma": -310,
+    "hiz_kmh": 70.4,
+    "mesafe_m": 289.2,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 270,
+    "komut": "SOLA DON",
+    "sapma": -295,
+    "hiz_kmh": 30.9,
+    "mesafe_m": 120.9,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 280,
+    "komut": "SOLA DON",
+    "sapma": -271,
+    "hiz_kmh": 32.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 290,
+    "komut": "SOLA DON",
+    "sapma": -239,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 300,
+    "komut": "SOLA DON",
+    "sapma": -207,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 310,
+    "komut": "SOLA DON",
+    "sapma": -175,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 320,
+    "komut": "SOLA DON",
+    "sapma": -143,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 330,
+    "komut": "SOLA DON",
+    "sapma": -111,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 340,
+    "komut": "SOLA DON",
+    "sapma": -79,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 350,
+    "komut": "ILERI GIT",
+    "sapma": -47,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 360,
+    "komut": "ILERI GIT",
+    "sapma": -15,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 370,
+    "komut": "ILERI GIT",
+    "sapma": 17,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": true
+  },
+  {
+    "kare": 380,
+    "komut": "ILERI GIT",
+    "sapma": 49,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": true
+  },
+  {
+    "kare": 390,
+    "komut": "SAGA DON",
+    "sapma": 79,
+    "hiz_kmh": 43.2,
+    "mesafe_m": 88.7,
+    "hedef_id": 1,
+    "alarm": true
+  },
+  {
+    "kare": 400,
+    "komut": "SAGA DON",
+    "sapma": 112,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": true
+  },
+  {
+    "kare": 410,
+    "komut": "SAGA DON",
+    "sapma": 145,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": true
+  },
+  {
+    "kare": 420,
+    "komut": "SAGA DON",
+    "sapma": 177,
+    "hiz_kmh": 42.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": true
+  },
+  {
+    "kare": 430,
+    "komut": "SAGA DON",
+    "sapma": 209,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": true
+  },
+  {
+    "kare": 440,
+    "komut": "SAGA DON",
+    "sapma": 241,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": true
+  },
+  {
+    "kare": 450,
+    "komut": "SAGA DON",
+    "sapma": 273,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 1,
+    "alarm": true
+  },
+  {
+    "kare": 460,
+    "komut": "SAGA DON",
+    "sapma": 294,
+    "hiz_kmh": 31.4,
+    "mesafe_m": 123.2,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 470,
+    "komut": "SAGA DON",
+    "sapma": 310,
+    "hiz_kmh": 77.1,
+    "mesafe_m": 302.3,
+    "hedef_id": 1,
+    "alarm": false
+  },
+  {
+    "kare": 480,
+    "komut": "HEDEF YOK - TARAMA",
+    "sapma": 0,
+    "hiz_kmh": 0.0,
+    "mesafe_m": null,
+    "hedef_id": null,
+    "alarm": false
+  },
+  {
+    "kare": 490,
+    "komut": "HEDEF YOK - TARAMA",
+    "sapma": 0,
+    "hiz_kmh": 0.0,
+    "mesafe_m": null,
+    "hedef_id": null,
+    "alarm": false
+  },
+  {
+    "kare": 500,
+    "komut": "HEDEF YOK - TARAMA",
+    "sapma": 0,
+    "hiz_kmh": 0.0,
+    "mesafe_m": null,
+    "hedef_id": null,
+    "alarm": false
+  },
+  {
+    "kare": 510,
+    "komut": "SOLA DON",
+    "sapma": -310,
+    "hiz_kmh": 70.4,
+    "mesafe_m": 289.2,
+    "hedef_id": 2,
+    "alarm": false
+  },
+  {
+    "kare": 520,
+    "komut": "SOLA DON",
+    "sapma": -295,
+    "hiz_kmh": 30.9,
+    "mesafe_m": 120.9,
+    "hedef_id": 2,
+    "alarm": false
+  },
+  {
+    "kare": 530,
+    "komut": "SOLA DON",
+    "sapma": -271,
+    "hiz_kmh": 32.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 2,
+    "alarm": false
+  },
+  {
+    "kare": 540,
+    "komut": "SOLA DON",
+    "sapma": -239,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 2,
+    "alarm": false
+  },
+  {
+    "kare": 550,
+    "komut": "SOLA DON",
+    "sapma": -207,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 2,
+    "alarm": false
+  },
+  {
+    "kare": 560,
+    "komut": "SOLA DON",
+    "sapma": -175,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 2,
+    "alarm": false
+  },
+  {
+    "kare": 570,
+    "komut": "SOLA DON",
+    "sapma": -143,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 2,
+    "alarm": false
+  },
+  {
+    "kare": 580,
+    "komut": "SOLA DON",
+    "sapma": -111,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 2,
+    "alarm": false
+  },
+  {
+    "kare": 590,
+    "komut": "SOLA DON",
+    "sapma": -79,
+    "hiz_kmh": 44.1,
+    "mesafe_m": 86.4,
+    "hedef_id": 2,
+    "alarm": false
+  }
+]
