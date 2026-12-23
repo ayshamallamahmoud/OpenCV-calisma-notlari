@@ -54,7 +54,7 @@ Shows that an image is a matrix of numbers. It loads `resim/image.jpg`. The term
 
 **Fonksiyonlar / Functions:** `cv2.imread`, `cv2.split`, `cv2.merge`, `cv2.imshow`
 
-<img src="screenshots/goruntunun_anatomisi.jpg" alt="Goruntunun anatomisi: orijinal ve BGR kanallari" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/goruntunun_anatomisi.jpg" alt="Goruntunun anatomisi: orijinal ve BGR kanallari" width="720">
 
 ### ders1.py
 
