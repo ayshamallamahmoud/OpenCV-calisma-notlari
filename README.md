@@ -66,7 +66,7 @@ Opens one image and prints its identity. The path is `resim/image.jpg`. If the f
 
 **Fonksiyonlar / Functions:** `cv2.imread`, `cv2.rectangle`, `cv2.circle`, `cv2.namedWindow`, `cv2.imshow`
 
-<img src="screenshots/ders1.jpg" alt="Ders 1: yuklenen cicek goruntusu ve boyut ciktilari" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders1.jpg" alt="Ders 1: yuklenen cicek goruntusu ve boyut ciktilari" width="720">
 
 ### ders2.py
 
@@ -78,7 +78,7 @@ Splits the work into two functions. `resim_alma()` loads the image, prints its s
 
 **Fonksiyonlar / Functions:** `cv2.imread`, `cv2.VideoCapture`, `cv2.resize`, `cv2.flip`
 
-<img src="screenshots/ders2.jpg" alt="Ders 2: canli kamera penceresi" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders2.jpg" alt="Ders 2: canli kamera penceresi" width="720">
 
 ### ders3.py
 
@@ -90,7 +90,7 @@ Places four operations on a 2x2 panel: an ROI marked with a green box, Gaussian 
 
 **Fonksiyonlar / Functions:** `cv2.GaussianBlur`, `cv2.getRotationMatrix2D`, `cv2.warpAffine`, `cv2.resize`
 
-<img src="screenshots/ders3.jpg" alt="Ders 3: ROI, bulaniklik, dondurme ve zoom" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders3.jpg" alt="Ders 3: ROI, bulaniklik, dondurme ve zoom" width="720">
 
 ### ders4.py
 
@@ -102,7 +102,7 @@ Shows image arithmetic and a live watermark. It first prints 250+20: NumPy wraps
 
 **Fonksiyonlar / Functions:** `cv2.add`, `cv2.subtract`, `cv2.addWeighted`, `cv2.VideoCapture`
 
-<img src="screenshots/ders4.jpg" alt="Ders 4: canli filigran" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders4.jpg" alt="Ders 4: canli filigran" width="720">
 
 ### ders5.py
 
@@ -114,7 +114,7 @@ Records about 10 seconds of processed video from the camera. Each frame is conve
 
 **Fonksiyonlar / Functions:** `cv2.Canny`, `cv2.VideoWriter`, `cv2.addWeighted`
 
-<img src="screenshots/ders5.jpg" alt="Ders 5: kenar eklenmis video kaydi" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders5.jpg" alt="Ders 5: kenar eklenmis video kaydi" width="720">
 
 ### ders6.py
 
@@ -126,7 +126,7 @@ Diagnoses exposure with a histogram. `histogram_ciz` draws the 256-bin histogram
 
 **Fonksiyonlar / Functions:** `cv2.calcHist`, `cv2.normalize`, `cv2.convertScaleAbs`
 
-<img src="screenshots/ders6.jpg" alt="Ders 6: dort ornek ve histogramlari" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders6.jpg" alt="Ders 6: dort ornek ve histogramlari" width="720">
 
 ### ders7.py
 
@@ -140,11 +140,11 @@ Compares three ways to fix contrast: stretching with `cv2.normalize` to 0–255,
 
 **Çalıştırma / Run:** `python ders7.py`
 
-<img src="screenshots/ders7-1.jpg" alt="Ders 7 deney A: dusuk kontrastta germe, esitleme ve CLAHE" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders7-1.jpg" alt="Ders 7 deney A: dusuk kontrastta germe, esitleme ve CLAHE" width="720">
 
-<img src="screenshots/ders7-2.jpg" alt="Ders 7 deney B: dengesiz isikta germe, esitleme ve CLAHE" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders7-2.jpg" alt="Ders 7 deney B: dengesiz isikta germe, esitleme ve CLAHE" width="720">
 
-<img src="screenshots/ders7-3.jpg" alt="Ders 7: BGR esitleme ile LAB CLAHE karsilastirmasi" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders7-3.jpg" alt="Ders 7: BGR esitleme ile LAB CLAHE karsilastirmasi" width="720">
 
 ### ders8.py
 
@@ -158,7 +158,7 @@ Runs the lesson 7 modes on a live image. The left side is the gray frame and the
 
 **Çalıştırma / Run:** `python ders8.py`
 
-<img src="screenshots/ders8.jpg" alt="Ders 8: canli histogram, orijinal kip" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders8.jpg" alt="Ders 8: canli histogram, orijinal kip" width="720">
 
 ### ders9.py
 
@@ -170,7 +170,7 @@ Races filters on two kinds of noise. On Gaussian noise it compares average, Gaus
 
 **Fonksiyonlar / Functions:** `cv2.GaussianBlur`, `cv2.medianBlur`, `cv2.blur`
 
-<img src="screenshots/ders9.jpg" alt="Ders 9: gurultu ve filtre karsilastirmasi" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders9.jpg" alt="Ders 9: gurultu ve filtre karsilastirmasi" width="720">
 
 ### ders10.py
 
@@ -182,13 +182,13 @@ Live noise cleaning. The camera is shown in three columns: original, filtered re
 
 **Fonksiyonlar / Functions:** `cv2.blur`, `cv2.GaussianBlur`, `cv2.medianBlur`, `cv2.bilateralFilter`, `cv2.Laplacian`
 
-<img src="screenshots/ders10-1.jpg" alt="Ders 10 ekran 1: canli filtre paneli" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders10-1.jpg" alt="Ders 10 ekran 1: canli filtre paneli" width="720">
 
-<img src="screenshots/ders10-2.jpg" alt="Ders 10 ekran 2: canli filtre paneli" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders10-2.jpg" alt="Ders 10 ekran 2: canli filtre paneli" width="720">
 
-<img src="screenshots/ders10-3.jpg" alt="Ders 10 ekran 3: canli filtre paneli" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders10-3.jpg" alt="Ders 10 ekran 3: canli filtre paneli" width="720">
 
-<img src="screenshots/ders10-4.jpg" alt="Ders 10 ekran 4: canli filtre paneli" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders10-4.jpg" alt="Ders 10 ekran 4: canli filtre paneli" width="720">
 
 ### ders11.py
 
@@ -200,11 +200,11 @@ Shows why blur comes before edge detection. With the same Canny thresholds, the 
 
 **Fonksiyonlar / Functions:** `cv2.Canny`, `cv2.Sobel`, `cv2.GaussianBlur`
 
-<img src="screenshots/ders11-1.jpg" alt="Ders 11: bulaniklastirma oncesi ve sonrasi Canny" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders11-1.jpg" alt="Ders 11: bulaniklastirma oncesi ve sonrasi Canny" width="720">
 
-<img src="screenshots/ders11-2.jpg" alt="Ders 11: Sobel X, Sobel Y ve buyukluk" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders11-2.jpg" alt="Ders 11: Sobel X, Sobel Y ve buyukluk" width="720">
 
-<img src="screenshots/ders11-3.jpg" alt="Ders 11: Canny esik karsilastirmasi" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders11-3.jpg" alt="Ders 11: Canny esik karsilastirmasi" width="720">
 
 ### ders12.py
 
@@ -216,7 +216,7 @@ Compares thresholding methods live. The four panels are original, fixed threshol
 
 **Fonksiyonlar / Functions:** `cv2.threshold`, `cv2.THRESH_OTSU`, `cv2.adaptiveThreshold`
 
-<img src="screenshots/ders12.jpg" alt="Ders 12: sabit, Otsu ve adaptif esik" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders12.jpg" alt="Ders 12: sabit, Otsu ve adaptif esik" width="720">
 
 ### ders13.py
 
@@ -228,7 +228,7 @@ Explains morphology with counts on a broken mask. The mask has specks, holes, an
 
 **Fonksiyonlar / Functions:** `cv2.erode`, `cv2.dilate`, `cv2.morphologyEx`, `cv2.findContours`
 
-<img src="screenshots/ders13.jpg" alt="Ders 13: asinma, genisleme, acma ve kapama" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders13.jpg" alt="Ders 13: asinma, genisleme, acma ve kapama" width="720">
 
 ### ders14.py
 
@@ -240,7 +240,7 @@ Combines a color mask with morphology. The camera is converted from BGR to HSV. 
 
 **Fonksiyonlar / Functions:** `cv2.cvtColor`, `cv2.inRange`, `cv2.morphologyEx`, `cv2.createTrackbar`
 
-<img src="screenshots/ders14.jpg" alt="Ders 14: HSV renk maskesi ve morfoloji" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders14.jpg" alt="Ders 14: HSV renk maskesi ve morfoloji" width="720">
 
 ### ders15.py
 
@@ -252,7 +252,7 @@ Contours, bounding boxes, and centroids. The image is thresholded, opened and cl
 
 **Fonksiyonlar / Functions:** `cv2.findContours`, `cv2.boundingRect`, `cv2.contourArea`, `cv2.moments`
 
-<img src="screenshots/ders15.jpg" alt="Ders 15: kontur, kutu ve merkez" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders15.jpg" alt="Ders 15: kontur, kutu ve merkez" width="720">
 
 ### ders16.py
 
@@ -264,7 +264,7 @@ Centroid tracking and a line counter. `MerkezIzleyici` links each box to the nea
 
 **Fonksiyonlar / Functions:** `cv2.findContours`, `cv2.boundingRect`, merkez eşleme / centroid matching
 
-<img src="screenshots/ders16.jpg" alt="Ders 16: kimlik takibi ve sayim cizgisi" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders16.jpg" alt="Ders 16: kimlik takibi ve sayim cizgisi" width="720">
 
 ### ders17.py
 
@@ -277,7 +277,7 @@ Workshop interface skeleton. `customtkinter` opens a dark window with camera or 
 **Fonksiyonlar / Functions:** `cv2.threshold`, `cv2.findContours`, `cv2.pointPolygonTest`, `cv2.VideoWriter`  
 **Ek kütüphane / Extra library:** `customtkinter`, `pillow`
 
-<img src="screenshots/ders17.jpg" alt="Ders 17: atölye arayuzu" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders17.jpg" alt="Ders 17: atölye arayuzu" width="720">
 
 ### ders18.py
 
@@ -289,7 +289,7 @@ Masks faces and license-plate regions. Faces use `haarcascade_frontalface_defaul
 
 **Fonksiyonlar / Functions:** `cv2.CascadeClassifier`, `cv2.GaussianBlur`, `cv2.resize`
 
-<img src="screenshots/ders18.jpg" alt="Ders 18: yuz ve plaka maskeleme" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders18.jpg" alt="Ders 18: yuz ve plaka maskeleme" width="720">
 
 ### ders19.py
 
@@ -301,7 +301,7 @@ Detects targets on the water surface. The image is balanced with CLAHE in LAB sp
 
 **Fonksiyonlar / Functions:** `cv2.createCLAHE`, `cv2.inRange`, `cv2.createBackgroundSubtractorMOG2`, `cv2.findContours`
 
-<img src="screenshots/ders19.jpg" alt="Ders 19: su ustu hedef maskesi" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders19.jpg" alt="Ders 19: su ustu hedef maskesi" width="720">
 
 ### ders20.py
 
@@ -313,7 +313,7 @@ Autonomous decision support. It adds centroid tracking, speed estimation, a forb
 
 **Fonksiyonlar / Functions:** `cv2.inRange`, `cv2.findContours`, merkez takibi / centroid tracking, JSON kayıt / JSON log
 
-<img src="screenshots/ders20.jpg" alt="Ders 20: karar destek ekrani" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders20.jpg" alt="Ders 20: karar destek ekrani" width="720">
 
 ### ders21.py
 
@@ -327,7 +327,7 @@ Object detection with YOLOv8. It loads `yolov8s.pt`. The menu is: `1` live camer
 
 **Çalıştırma / Run:** `python ders21.py`, sonra / then `1`, `2`, or `3`.
 
-<img src="screenshots/ders21.jpg" alt="Ders 21: YOLOv8 tespit" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders21.jpg" alt="Ders 21: YOLOv8 tespit" width="720">
 
 ### ders22.py
 
@@ -341,14 +341,14 @@ Lane-based traffic analysis with YOLOv8 tracking. Only car, motorcycle, bus, and
 
 **Çalıştırma / Run:** `python ders22.py`
 
-<img src="screenshots/ders22.jpg" alt="Ders 22: serit bazli arac takibi" width="720">
+<img src="Goruntu_Isleme_Dersleri/screenshots/ders22.jpg" alt="Ders 22: serit bazli arac takibi" width="720">
 
 ## Klasörler / Folders
 
 | Klasör / Folder | TR | EN |
 | --- | --- | --- |
 | `resim/` | `image.jpg` ve `car.jpg`. Birçok ders bunları okur. | `image.jpg` and `car.jpg`. Many lessons read these. |
-| `video/` | `video1.mp4`, `video2.mp4`, `video3.mp4`. Ders 22 ilk bulduğunu kullanır. | `video1.mp4`, `video2.mp4`, `video3.mp4`. Lesson 22 uses the first one it finds. |
+| `video/` | `video2.mp4`, `video3.mp4`. Ders 22 ilk bulduğunu kullanır. | `video2.mp4`, `video3.mp4`. Lesson 22 uses the first one it finds. |
 | `screenshots/` | Yukarıda derslerin altında gösterilen ekran görüntüleri. | The screenshots shown under each lesson above. |
 | `ciktilar/` | Scriptlerin yazdığı video, fotoğraf ve JSON. | Video, photos, and JSON written by the scripts. |
 | `haarcascade_frontalface_default.xml` | Ders 18 yüz modeli. | Lesson 18 face model. |
@@ -356,8 +356,4 @@ Lane-based traffic analysis with YOLOv8 tracking. Only car, motorcycle, bus, and
 
 ## Bağımlılıklar / Dependencies
 
-**TR**  
-Sanal ortamda kurulu olanlar: `opencv-python`, `numpy`, `ultralytics`, `lap`, `customtkinter`, `pillow`.
-
-**EN**  
 Installed in the virtual environment: `opencv-python`, `numpy`, `ultralytics`, `lap`, `customtkinter`, `pillow`.
